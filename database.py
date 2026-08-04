@@ -555,3 +555,34 @@ def consultar_historial(id_paciente):
 
 if __name__ == "__main__":
     crear_base_datos()
+
+    id_paciente = registrar_paciente(
+        nombre="María",
+        apellido_paterno="López",
+        apellido_materno="García",
+        fecha_nacimiento="1998-05-20",
+        sexo="Femenino",
+        telefono="7221234567",
+        correo="maria@gmail.com",
+        direccion="Toluca, Estado de México",
+        alergias="Penicilina"
+    )
+
+    print(f"Paciente registrado con ID: {id_paciente}")
+
+    resultado, mensaje = registrar_cita(
+        id_paciente=id_paciente,
+        fecha="2026-08-10",
+        hora="10:00",
+        medico="Dr. Hernández",
+        motivo="Dolor dental",
+        observaciones="Primera consulta"
+    )
+
+    print(mensaje)
+
+    for paciente in consultar_pacientes():
+        print(dict(paciente))
+
+    for cita in consultar_citas():
+        print(dict(cita))
