@@ -1,14 +1,10 @@
-import tkinter as tk
+from views.login import LoginVentana
 
-ventana = tk.Tk()
-ventana.title("Consultorio Médico")
-ventana.geometry("800x500")
 
-titulo = tk.Label(
-    ventana,
-    text="Sistema de Consultorio Médico",
-    font=("Arial", 22)
-)
-titulo.pack(pady=40)
+def main():
+    aplicacion = LoginVentana()
+    aplicacion.mainloop()
 
-ventana.mainloop()
+
+if __name__ == "__main__":
+    main()
